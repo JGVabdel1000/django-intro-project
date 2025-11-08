@@ -1,0 +1,34 @@
+{% load crispy_forms_tags %}
+
+{% if perms.task.task_management %}
+
+
+<!-- Bouton pour ouvrir le modal -->
+<button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#add-task-modal">
+    Nouvelle tâche
+</button>
+
+<!-- Modal pour la création de tâche -->
+<div class="modal fade" id="add-task-modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Créer une tâche</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form action="{% if developer %}{% url 'task:create_with_developer' developer.id %}{% else %}{% url 'task:create' %}{% endif %}" method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <div class="mt-3">
+                        <button type="submit" class="btn btn-success">Créer</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endif %}
